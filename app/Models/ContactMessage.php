@@ -72,6 +72,12 @@ class ContactMessage extends Model
         });
     }
 
+    /** Correos enviados a este contacto (con su pixel de rastreo). */
+    public function emailPixels(): \Illuminate\Database\Eloquent\Relations\MorphMany
+    {
+        return $this->morphMany(\App\Models\EmailPixel::class, 'related')->latest();
+    }
+
     public function talent(): BelongsTo
     {
         return $this->belongsTo(Talent::class);

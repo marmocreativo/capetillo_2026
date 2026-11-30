@@ -19,6 +19,10 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
+        // Pixel de rastreo en todo correo HTML que envíe la aplicación.
+        \Illuminate\Support\Facades\Event::listen(\Illuminate\Mail\Events\MessageSending::class, [\App\Listeners\EmailPixelListener::class, 'sending']);
+        \Illuminate\Support\Facades\Event::listen(\Illuminate\Mail\Events\MessageSent::class, [\App\Listeners\EmailPixelListener::class, 'sent']);
+
         \Illuminate\Support\Facades\View::composer('layouts.public', \App\View\Composers\PublicLayoutComposer::class);
         \Illuminate\Support\Facades\View::composer('layouts.admin', function ($view) {
             $view->with([

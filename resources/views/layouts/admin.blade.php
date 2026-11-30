@@ -50,6 +50,7 @@
                     ['Mensajes de contacto', [
                         ['Contactos de Talentos', 'admin.contact-messages.*', 'routeIs', '<rect x="2" y="4" width="20" height="16" rx="2"></rect><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>', route('admin.contact-messages.index'), $unreadContactMessages],
                         ['Contactos de eventos', 'admin.event-contacts.*', 'routeIs', '<rect x="2" y="4" width="20" height="16" rx="2"></rect><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>', route('admin.event-contacts.index'), $unreadEventContacts],
+                        ['Rastreo de correos', 'admin.email-pixels.*', 'routeIs', '<path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle>', route('admin.email-pixels.index'), null],
                     ]],
                     ['Contenido del sitio', [
                         ['Slides del Home', 'admin.home-slides.*', 'routeIs', '<rect x="3" y="3" width="18" height="18" rx="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><path d="m21 15-5-5L5 21"></path>', route('admin.home-slides.index'), null],

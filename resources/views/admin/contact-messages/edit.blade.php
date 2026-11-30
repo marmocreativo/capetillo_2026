@@ -12,6 +12,8 @@
 
 <div id="talent-ajax-alert" class="hidden alert mb-4 mt-4 text-sm"></div>
 
+@include('admin.email-pixels._related', ['model' => $contactMessage])
+
 <form method="POST" action="{{ route('admin.contact-messages.update', $contactMessage) }}">
 @csrf
 @method('PUT')

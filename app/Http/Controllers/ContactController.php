@@ -38,7 +38,7 @@ class ContactController extends Controller
         $publicLink = route('contact-messages.public.show', $contactMessage->public_token);
 
         try {
-            Mail::to($destino)->send(new ContactRequestMail($data, $publicLink));
+            Mail::to($destino)->send(new ContactRequestMail($data, $publicLink, $contactMessage));
             \Illuminate\Support\Facades\Log::info('Contacto: correo enviado sin excepciones');
         } catch (\Throwable $e) {
             \Illuminate\Support\Facades\Log::error('Contacto: error al enviar correo', [

@@ -10,7 +10,7 @@ class ContactRequestMail extends Mailable
 {
     use Queueable, SerializesModels;
 
-    public function __construct(public array $data, public ?string $publicLink = null)
+    public function __construct(public array $data, public ?string $publicLink = null, public ?\App\Models\ContactMessage $contactMessage = null)
     {
     }
 

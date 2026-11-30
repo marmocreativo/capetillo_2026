@@ -9,6 +9,17 @@ use Illuminate\Support\Facades\Route;
 */
 Route::get('/', [\App\Http\Controllers\TalentoController::class, 'home'])->name('home');
 
+// Pixel de rastreo de correos (sin sesión ni cookies; siempre devuelve un GIF)
+Route::get('/px/{token}.gif', [\App\Http\Controllers\EmailPixelController::class, 'show'])
+    ->where('token', '[A-Za-z0-9]{20,64}')
+    ->withoutMiddleware([
+        \Illuminate\Session\Middleware\StartSession::class,
+        \Illuminate\View\Middleware\ShareErrorsFromSession::class,
+        \Illuminate\Foundation\Http\Middleware\PreventRequestForgery::class,
+    ])
+    ->middleware('throttle:300,1')
+    ->name('email-pixel.show');
+
 Route::get('/sitemap.xml', [\App\Http\Controllers\SitemapController::class, 'index'])->name('sitemap');
 
 
@@ -110,6 +121,13 @@ Route::middleware('auth')->prefix('admin')->name('admin.')->group(function () {
         ->name('contact-messages.talents.destroy');
     Route::get('contact-messages/{contactMessage}/export', [\App\Http\Controllers\AdminContactMessageExportController::class, 'export'])
         ->name('contact-messages.export');
+
+    Route::post('email-pixels/settings', [\App\Http\Controllers\AdminEmailPixelController::class, 'settings'])->name('email-pixels.settings');
+    Route::post('email-pixels/internal-ips', [\App\Http\Controllers\AdminEmailPixelController::class, 'internalIps'])->name('email-pixels.internal-ips');
+    Route::post('email-pixels/prune', [\App\Http\Controllers\AdminEmailPixelController::class, 'prune'])->name('email-pixels.prune');
+    Route::resource('email-pixels', \App\Http\Controllers\AdminEmailPixelController::class)
+        ->only(['index', 'create', 'store', 'show', 'destroy'])
+        ->parameters(['email-pixels' => 'emailPixel']);
 
     Route::resource('users', \App\Http\Controllers\AdminUserController::class);
 

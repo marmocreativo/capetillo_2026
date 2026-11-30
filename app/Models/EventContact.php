@@ -37,6 +37,12 @@ class EventContact extends Model
         'contrato_pagado' => 'Contrato pagado',
     ];
 
+    /** Correos enviados a este contacto (con su pixel de rastreo). */
+    public function emailPixels(): \Illuminate\Database\Eloquent\Relations\MorphMany
+    {
+        return $this->morphMany(\App\Models\EmailPixel::class, 'related')->latest();
+    }
+
     public function event(): BelongsTo
     {
         return $this->belongsTo(Event::class);
